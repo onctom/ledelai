@@ -1,0 +1,72 @@
+name: Bug report
+description: Report a problem with LeDelai
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report an issue. Please fill in as much
+        detail as you can so it can be reproduced quickly.
+  - type: input
+    id: version
+    attributes:
+      label: LeDelai version
+      description: Shown in the plug-in metadata or the build artefacts.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Plug-in format
+      options:
+        - VST3
+        - Standalone
+        - AU (macOS)
+        - LV2 (Linux)
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host application and version
+      placeholder: "e.g. REAPER 7.22, Ableton Live 12.1, Standalone"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "e.g. Ubuntu 24.04, macOS 15.1, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Mention the knob positions, mode switch, footswitch and audio settings involved.
+      placeholder: |
+        1. Set Delay to 300 ms and Feedback to 6
+        2. Switch the mode to Vibrato
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include any error message, crash log or audio artefact details.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screenshots, DAW project settings, sample rate and buffer size.
