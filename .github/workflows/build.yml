@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Debug build on Linux: DSP and processor smoke tests plus a fresh GUI screenshot.
+  # Debug build on Linux: smoke tests plus a fresh GUI screenshot.
   test:
     name: Tests (Linux)
     runs-on: ubuntu-latest
@@ -64,10 +64,26 @@ jobs:
         include:
           - name: Linux
             os: ubuntu-latest
+            configure_preset: release
+            build_preset: release
+            artefacts: |
+              build/release/LeDelai_artefacts/Release/VST3
+              build/release/LeDelai_artefacts/Release/Standalone
           - name: macOS
             os: macos-latest
+            configure_preset: release
+            build_preset: release
+            artefacts: |
+              build/release/LeDelai_artefacts/Release/VST3
+              build/release/LeDelai_artefacts/Release/AU
+              build/release/LeDelai_artefacts/Release/Standalone
           - name: Windows
             os: windows-latest
+            configure_preset: windows
+            build_preset: windows
+            artefacts: |
+              build/windows/LeDelai_artefacts/Release/VST3
+              build/windows/LeDelai_artefacts/Release/Standalone
     steps:
       - uses: actions/checkout@v4
 
@@ -85,28 +101,21 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install ninja
 
-      - name: Set up MSVC (Windows)
-        if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
-
       - name: Cache JUCE
         uses: actions/cache@v4
         with:
-          path: build/release/_deps/juce-src
+          path: build/*/_deps/juce-src
           key: juce-9.0.7-${{ runner.os }}
 
       - name: Configure
-        run: cmake --preset release
+        run: cmake --preset ${{ matrix.configure_preset }}
 
       - name: Build
-        run: cmake --build --preset release --parallel
+        run: cmake --build --preset ${{ matrix.build_preset }} --parallel
 
       - name: Upload plug-in
         uses: actions/upload-artifact@v4
         with:
           name: LeDelai-${{ matrix.name }}
-          path: |
-            build/release/LeDelai_artefacts/Release/VST3
-            build/release/LeDelai_artefacts/Release/Standalone
-            build/release/LeDelai_artefacts/Release/AU
+          path: ${{ matrix.artefacts }}
           if-no-files-found: error

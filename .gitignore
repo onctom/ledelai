@@ -39,6 +39,7 @@ JuceLibraryCode/
 .DS_Store
 Thumbs.db
 desktop.ini
+._*
 
 # Local preview output
 /ledelai-preview.png
